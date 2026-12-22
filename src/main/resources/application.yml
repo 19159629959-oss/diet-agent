@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: harness-agent
+  datasource:
+    url: jdbc:mysql://localhost:3306/diet_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.diet.model
+  configuration:
+    map-underscore-to-camel-case: true
+server:
+  port: 8081
+agentscope:
+  dashscope:
+    api-key: sk-ws-H.XLXHDRE.w8q6.MEQCIEqTlJTuvVJ9izpcNS6DF33L8xU4zdV5RZDreDbk7C1OAiBGl4wWpsotUEDGJ5zy69Z5AivkrO7MYqoppkKa-W4TPg
+diet:
+  llm:
+    main-model: qwen-plus
+    light-model: qwen-plus
+  session:
+    max-history-turns: 10
+logging:
+  level:
+    com.diet: INFO
